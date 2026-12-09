@@ -13,6 +13,16 @@ button[aria-pressed=true],#submit {background:#175472;color:white}
 button:disabled {opacity:.52;cursor:default}
 .controls {align-items:center}
 .picture {background:#e0e9ee;padding:1rem;min-height:10rem}
+.picture-bar {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.7rem}
+#precision-badge {display:inline-block;font-size:.85rem;padding:.28rem .7rem;border-radius:999px;border:1px solid #9eafba;background:#fff;color:#20323c;max-width:100%}
+#precision-badge[data-precision="loading"],#precision-badge[data-precision="loading-original"] {background:#fff7e0;border-color:#c9a227;color:#6b5410}
+#precision-badge[data-precision="preview"] {background:#e3f2fd;border-color:#44799d;color:#144a6b}
+#precision-badge[data-precision="original"] {background:#e6f4ea;border-color:#3a8a52;color:#1d5c33}
+#precision-badge[data-precision="preview-error"],#precision-badge[data-precision="original-error"] {background:#fdecea;border-color:#c0392b;color:#8e2418}
+#candidate-count {font-size:.85rem;color:#33566b}
+#candidate-clear {padding:.3rem .55rem;font-size:.85rem}
+.preview-legend {margin:.65rem 0 0;font-size:.82rem;line-height:1.5;color:#4a6272;max-width:46rem}
+#swatch {cursor:crosshair}
 canvas {display:block;max-width:100%;height:auto;image-rendering:pixelated;background:white}
 canvas[hidden] {display:none}
 #workspace-tools {background:white;padding:1rem}

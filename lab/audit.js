@@ -10,6 +10,7 @@ import {verifyBoundaries,totals} from './trace.js';
 
 export const limits = Object.freeze({
   initialGzip:12000,allScriptGzip:24000,homeMs:5000,homeBytes:205000,
+  previewMs:6000,previewBytes:60000,
   inspectMs:5000,analysisMs:3000,submitMs:4000,teacherMs:7000,blocking:600,workerBytes:9000,
 });
 

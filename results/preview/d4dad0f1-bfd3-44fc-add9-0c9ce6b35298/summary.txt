@@ -1,0 +1,69 @@
+布面预览 vs 原始细节 真实浏览器比对（固定 Chromium）
+结论：全部检查与预算通过
+Chromium 141.0.7390.37，构建 f0ab2ab2cebf（initialGzip 5792 B）
+
+【小屏弱网 390×844 / 1000kbps / 120ms / CPU×4】
+  twill-swatch-02-break 原始 119808B → 预览 11392B（9.5%）
+    只浏览预览：首个可辨识 p90 325.2ms / 最大 325.2ms；完整原图传输 0B；预览 11392B
+    继续确认：首个可辨识 p90 326.3ms / 最大 326.3ms；原始载入 p90 1187.7ms / 最大 1187.7ms；完整可用(两段合计 p90) p90 1514ms / 最大 1514ms；选块到原图就绪墙钟 p90 1991.7ms / 最大 1991.7ms；原始 119808B；复核 accepted
+  plain-swatch-03-stain 原始 129024B → 预览 10496B（8.1%）
+    只浏览预览：首个可辨识 p90 380.5ms / 最大 380.5ms；完整原图传输 0B；预览 10496B
+    继续确认：首个可辨识 p90 350.7ms / 最大 350.7ms；原始载入 p90 1255.6ms / 最大 1255.6ms；完整可用(两段合计 p90) p90 1597.2ms / 最大 1597.2ms；选块到原图就绪墙钟 p90 2181.7ms / 最大 2181.7ms；原始 129024B；复核 accepted
+  dense-swatch-04-knot 原始 122880B → 预览 13696B（11.1%）
+    只浏览预览：首个可辨识 p90 350.7ms / 最大 350.7ms；完整原图传输 0B；预览 13696B
+    继续确认：首个可辨识 p90 361.2ms / 最大 361.2ms；原始载入 p90 1197.6ms / 最大 1197.6ms；完整可用(两段合计 p90) p90 1558.8ms / 最大 1558.8ms；选块到原图就绪墙钟 p90 2026ms / 最大 2026ms；原始 122880B；复核 accepted
+
+【正常网络 1280×800 / 20000kbps / 20ms / CPU×1】
+  twill-swatch-02-break 原始 119808B → 预览 11392B（9.5%）
+    只浏览预览：首个可辨识 p90 99.9ms / 最大 99.9ms；完整原图传输 0B；预览 11392B
+    继续确认：首个可辨识 p90 115.6ms / 最大 115.6ms；原始载入 p90 160.5ms / 最大 160.5ms；完整可用(两段合计 p90) p90 276.1ms / 最大 276.1ms；选块到原图就绪墙钟 p90 534ms / 最大 534ms；原始 119808B；复核 accepted
+  plain-swatch-03-stain 原始 129024B → 预览 10496B（8.1%）
+    只浏览预览：首个可辨识 p90 116.9ms / 最大 116.9ms；完整原图传输 0B；预览 10496B
+    继续确认：首个可辨识 p90 116.4ms / 最大 116.4ms；原始载入 p90 164.4ms / 最大 164.4ms；完整可用(两段合计 p90) p90 278.9ms / 最大 278.9ms；选块到原图就绪墙钟 p90 535.8ms / 最大 535.8ms；原始 129024B；复核 accepted
+  dense-swatch-04-knot 原始 122880B → 预览 13696B（11.1%）
+    只浏览预览：首个可辨识 p90 115.5ms / 最大 115.5ms；完整原图传输 0B；预览 13696B
+    继续确认：首个可辨识 p90 113ms / 最大 113ms；原始载入 p90 146.9ms / 最大 146.9ms；完整可用(两段合计 p90) p90 257.2ms / 最大 257.2ms；选块到原图就绪墙钟 p90 512.5ms / 最大 512.5ms；原始 122880B；复核 accepted
+
+门禁：
+  PASS firstRecognizableMs.p90 [weak-small:twill-swatch-02-break:browse] 325.2 / 限 2000
+  PASS originalBytes [weak-small:twill-swatch-02-break:browse] 0 / 限 0
+  PASS previewRatio [weak-small:twill-swatch-02-break:browse] 0.0951 / 限 0.25
+  PASS fullAvailableMs.p90 [weak-small:twill-swatch-02-break:detail] 1514 / 限 5000
+  PASS originalRequestCount [weak-small:twill-swatch-02-break:detail] 1 / 限 1
+  PASS evidenceMatchedAndReviewed [weak-small:twill-swatch-02-break:detail] 1 / 限 1
+  PASS previewRatio [weak-small:twill-swatch-02-break:detail] 0.0951 / 限 0.25
+  PASS firstRecognizableMs.p90 [weak-small:plain-swatch-03-stain:browse] 380.5 / 限 2000
+  PASS originalBytes [weak-small:plain-swatch-03-stain:browse] 0 / 限 0
+  PASS previewRatio [weak-small:plain-swatch-03-stain:browse] 0.0813 / 限 0.25
+  PASS fullAvailableMs.p90 [weak-small:plain-swatch-03-stain:detail] 1597.2 / 限 5000
+  PASS originalRequestCount [weak-small:plain-swatch-03-stain:detail] 1 / 限 1
+  PASS evidenceMatchedAndReviewed [weak-small:plain-swatch-03-stain:detail] 1 / 限 1
+  PASS previewRatio [weak-small:plain-swatch-03-stain:detail] 0.0813 / 限 0.25
+  PASS firstRecognizableMs.p90 [weak-small:dense-swatch-04-knot:browse] 350.7 / 限 2000
+  PASS originalBytes [weak-small:dense-swatch-04-knot:browse] 0 / 限 0
+  PASS previewRatio [weak-small:dense-swatch-04-knot:browse] 0.1115 / 限 0.25
+  PASS fullAvailableMs.p90 [weak-small:dense-swatch-04-knot:detail] 1558.8 / 限 5000
+  PASS originalRequestCount [weak-small:dense-swatch-04-knot:detail] 1 / 限 1
+  PASS evidenceMatchedAndReviewed [weak-small:dense-swatch-04-knot:detail] 1 / 限 1
+  PASS previewRatio [weak-small:dense-swatch-04-knot:detail] 0.1115 / 限 0.25
+  PASS firstRecognizableMs.p90 [normal:twill-swatch-02-break:browse] 99.9 / 限 800
+  PASS originalBytes [normal:twill-swatch-02-break:browse] 0 / 限 0
+  PASS previewRatio [normal:twill-swatch-02-break:browse] 0.0951 / 限 0.25
+  PASS fullAvailableMs.p90 [normal:twill-swatch-02-break:detail] 276.1 / 限 1500
+  PASS originalRequestCount [normal:twill-swatch-02-break:detail] 1 / 限 1
+  PASS evidenceMatchedAndReviewed [normal:twill-swatch-02-break:detail] 1 / 限 1
+  PASS previewRatio [normal:twill-swatch-02-break:detail] 0.0951 / 限 0.25
+  PASS firstRecognizableMs.p90 [normal:plain-swatch-03-stain:browse] 116.9 / 限 800
+  PASS originalBytes [normal:plain-swatch-03-stain:browse] 0 / 限 0
+  PASS previewRatio [normal:plain-swatch-03-stain:browse] 0.0813 / 限 0.25
+  PASS fullAvailableMs.p90 [normal:plain-swatch-03-stain:detail] 278.9 / 限 1500
+  PASS originalRequestCount [normal:plain-swatch-03-stain:detail] 1 / 限 1
+  PASS evidenceMatchedAndReviewed [normal:plain-swatch-03-stain:detail] 1 / 限 1
+  PASS previewRatio [normal:plain-swatch-03-stain:detail] 0.0813 / 限 0.25
+  PASS firstRecognizableMs.p90 [normal:dense-swatch-04-knot:browse] 115.5 / 限 800
+  PASS originalBytes [normal:dense-swatch-04-knot:browse] 0 / 限 0
+  PASS previewRatio [normal:dense-swatch-04-knot:browse] 0.1115 / 限 0.25
+  PASS fullAvailableMs.p90 [normal:dense-swatch-04-knot:detail] 257.2 / 限 1500
+  PASS originalRequestCount [normal:dense-swatch-04-knot:detail] 1 / 限 1
+  PASS evidenceMatchedAndReviewed [normal:dense-swatch-04-knot:detail] 1 / 限 1
+  PASS previewRatio [normal:dense-swatch-04-knot:detail] 0.1115 / 限 0.25

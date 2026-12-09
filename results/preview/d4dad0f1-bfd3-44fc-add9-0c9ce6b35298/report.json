@@ -1,0 +1,6428 @@
+{
+  "schema": "loom-preview-comparison/1",
+  "createdAt": "2026-12-09T01:01:58.416Z",
+  "chromium": "141.0.7390.37",
+  "build": {
+    "id": "f0ab2ab2cebf67d0a7211f1f7f64643e185f0eaaddf5f6a9f1e56fd147bb3227",
+    "mode": "modular",
+    "initialGzip": 5792,
+    "allScriptGzip": 9421,
+    "workerGzip": 717,
+    "staticScripts": [
+      "js/studio.e4afdfa9.js"
+    ]
+  },
+  "conditions": [
+    {
+      "name": "weak-small",
+      "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4",
+      "width": 390,
+      "height": 844,
+      "throughput": 1000,
+      "latency": 120,
+      "cpu": 4
+    },
+    {
+      "name": "normal",
+      "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1",
+      "width": 1280,
+      "height": 800,
+      "throughput": 20000,
+      "latency": 20,
+      "cpu": 1
+    }
+  ],
+  "targets": [
+    {
+      "key": "twill-swatch-02-break",
+      "version": "twill",
+      "count": 8,
+      "tileId": "swatch-02",
+      "width": 416,
+      "height": 288,
+      "originalBytes": 119808,
+      "previewWidth": 128,
+      "previewHeight": 89,
+      "previewBytes": 11392
+    },
+    {
+      "key": "plain-swatch-03-stain",
+      "version": "plain",
+      "count": 8,
+      "tileId": "swatch-03",
+      "width": 448,
+      "height": 288,
+      "originalBytes": 129024,
+      "previewWidth": 128,
+      "previewHeight": 82,
+      "previewBytes": 10496
+    },
+    {
+      "key": "dense-swatch-04-knot",
+      "version": "dense",
+      "count": 12,
+      "tileId": "swatch-04",
+      "width": 384,
+      "height": 320,
+      "originalBytes": 122880,
+      "previewWidth": 128,
+      "previewHeight": 107,
+      "previewBytes": 13696
+    }
+  ],
+  "samplesPerCell": 3,
+  "budgets": {
+    "weak-small:browse:firstRecognizableMs": 2000,
+    "weak-small:detail:fullAvailableMs": 5000,
+    "normal:browse:firstRecognizableMs": 800,
+    "normal:detail:fullAvailableMs": 1500,
+    "previewRatio": 0.25
+  },
+  "cells": [
+    {
+      "key": "weak-small:twill-swatch-02-break:browse",
+      "condition": "weak-small",
+      "target": "twill-swatch-02-break",
+      "flow": "browse",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 301,
+          "median": 321.9,
+          "p90": 325.2,
+          "maximum": 325.2
+        },
+        "originalLoadMs": null,
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 301,
+          "median": 321.9,
+          "p90": 325.2,
+          "maximum": 325.2
+        },
+        "wallToOriginalMs": null
+      },
+      "bytes": {
+        "targetPreviewBody": 11392,
+        "targetOriginalBody": 0,
+        "previewRatio": 0.0951
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "browse",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 301,
+            "originalLoadMs": null,
+            "fullAvailableMs": 301,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 210.8,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "browse",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 321.9,
+            "originalLoadMs": null,
+            "fullAvailableMs": 321.9,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 220.1,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "browse",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 325.2,
+            "originalLoadMs": null,
+            "fullAvailableMs": 325.2,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 216.9,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "weak-small:twill-swatch-02-break:detail",
+      "condition": "weak-small",
+      "target": "twill-swatch-02-break",
+      "flow": "detail",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 309.2,
+          "median": 325,
+          "p90": 326.3,
+          "maximum": 326.3
+        },
+        "originalLoadMs": {
+          "count": 3,
+          "minimum": 1156.4,
+          "median": 1176.2,
+          "p90": 1187.7,
+          "maximum": 1187.7
+        },
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 1465.6,
+          "median": 1501.2,
+          "p90": 1514,
+          "maximum": 1514
+        },
+        "wallToOriginalMs": {
+          "count": 3,
+          "minimum": 1945.2,
+          "median": 1978,
+          "p90": 1991.7,
+          "maximum": 1991.7
+        }
+      },
+      "bytes": {
+        "targetPreviewBody": 11392,
+        "targetOriginalBody": 119808,
+        "previewRatio": 0.0951
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "detail",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 325,
+            "originalLoadMs": 1176.2,
+            "fullAvailableMs": 1501.2,
+            "wallToOriginalMs": 1978,
+            "previewResourceMs": 216.2,
+            "originalResourceMs": 1095.1
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 119808,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 119808,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.455b3c78-ee30-4356-a625-e30fcb134c2b",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 186,
+              "y": 180
+            },
+            "witness": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 187,
+              "y": 181,
+              "radius": 11
+            },
+            "distance": 1.4142135623730951,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 416,
+                  "height": 288
+                },
+                "originalValue": 156
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.455b3c78-ee30-4356-a625-e30fcb134c2b",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 186,
+                  "y": 180
+                },
+                "witness": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 187,
+                  "y": 181,
+                  "radius": 11
+                },
+                "distance": 1.4142135623730951,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 119808
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "detail",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 326.3,
+            "originalLoadMs": 1187.7,
+            "fullAvailableMs": 1514,
+            "wallToOriginalMs": 1991.7,
+            "previewResourceMs": 221.1,
+            "originalResourceMs": 1092.1
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 119808,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 119808,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.aac6c9f9-2390-4c59-ab8a-31ff0863cacc",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 186,
+              "y": 180
+            },
+            "witness": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 187,
+              "y": 181,
+              "radius": 11
+            },
+            "distance": 1.4142135623730951,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 416,
+                  "height": 288
+                },
+                "originalValue": 156
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.aac6c9f9-2390-4c59-ab8a-31ff0863cacc",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 186,
+                  "y": 180
+                },
+                "witness": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 187,
+                  "y": 181,
+                  "radius": 11
+                },
+                "distance": 1.4142135623730951,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 119808
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "detail",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 309.2,
+            "originalLoadMs": 1156.4,
+            "fullAvailableMs": 1465.6,
+            "wallToOriginalMs": 1945.2,
+            "previewResourceMs": 217.1,
+            "originalResourceMs": 1085.6
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 119808,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 119808,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.129b8fa6-6d30-4549-a154-d108091334c1",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 186,
+              "y": 180
+            },
+            "witness": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 187,
+              "y": 181,
+              "radius": 11
+            },
+            "distance": 1.4142135623730951,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 416,
+                  "height": 288
+                },
+                "originalValue": 156
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.129b8fa6-6d30-4549-a154-d108091334c1",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 186,
+                  "y": 180
+                },
+                "witness": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 187,
+                  "y": 181,
+                  "radius": 11
+                },
+                "distance": 1.4142135623730951,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 119808
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "weak-small:plain-swatch-03-stain:browse",
+      "condition": "weak-small",
+      "target": "plain-swatch-03-stain",
+      "flow": "browse",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 323.4,
+          "median": 355.3,
+          "p90": 380.5,
+          "maximum": 380.5
+        },
+        "originalLoadMs": null,
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 323.4,
+          "median": 355.3,
+          "p90": 380.5,
+          "maximum": 380.5
+        },
+        "wallToOriginalMs": null
+      },
+      "bytes": {
+        "targetPreviewBody": 10496,
+        "targetOriginalBody": 0,
+        "previewRatio": 0.0813
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "browse",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 380.5,
+            "originalLoadMs": null,
+            "fullAvailableMs": 380.5,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 254.6,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "browse",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 355.3,
+            "originalLoadMs": null,
+            "fullAvailableMs": 355.3,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 215.4,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "browse",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 323.4,
+            "originalLoadMs": null,
+            "fullAvailableMs": 323.4,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 211.9,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "weak-small:plain-swatch-03-stain:detail",
+      "condition": "weak-small",
+      "target": "plain-swatch-03-stain",
+      "flow": "detail",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 325.6,
+          "median": 341.6,
+          "p90": 350.7,
+          "maximum": 350.7
+        },
+        "originalLoadMs": {
+          "count": 3,
+          "minimum": 1245.1,
+          "median": 1246.7,
+          "p90": 1255.6,
+          "maximum": 1255.6
+        },
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 1572.3,
+          "median": 1595.8,
+          "p90": 1597.2,
+          "maximum": 1597.2
+        },
+        "wallToOriginalMs": {
+          "count": 3,
+          "minimum": 2058.1,
+          "median": 2091.6,
+          "p90": 2181.7,
+          "maximum": 2181.7
+        }
+      },
+      "bytes": {
+        "targetPreviewBody": 10496,
+        "targetOriginalBody": 129024,
+        "previewRatio": 0.0813
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "detail",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 350.7,
+            "originalLoadMs": 1245.1,
+            "fullAvailableMs": 1595.8,
+            "wallToOriginalMs": 2181.7,
+            "previewResourceMs": 216.6,
+            "originalResourceMs": 1167.9
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 129024,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 129024,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.99655cb0-572b-44a9-9c40-aabbe9784826",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 272,
+              "y": 99
+            },
+            "witness": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 273,
+              "y": 100,
+              "radius": 12
+            },
+            "distance": 1.4142135623730951,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 448,
+                  "height": 288
+                },
+                "originalValue": 123
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.99655cb0-572b-44a9-9c40-aabbe9784826",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 272,
+                  "y": 99
+                },
+                "witness": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 273,
+                  "y": 100,
+                  "radius": 12
+                },
+                "distance": 1.4142135623730951,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 129024
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "detail",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 325.6,
+            "originalLoadMs": 1246.7,
+            "fullAvailableMs": 1572.3,
+            "wallToOriginalMs": 2058.1,
+            "previewResourceMs": 213.8,
+            "originalResourceMs": 1158.5
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 129024,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 129024,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.cf9293dc-8bf2-4aae-9c1e-f20eb8cb0f08",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 272,
+              "y": 99
+            },
+            "witness": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 273,
+              "y": 100,
+              "radius": 12
+            },
+            "distance": 1.4142135623730951,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 448,
+                  "height": 288
+                },
+                "originalValue": 123
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.cf9293dc-8bf2-4aae-9c1e-f20eb8cb0f08",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 272,
+                  "y": 99
+                },
+                "witness": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 273,
+                  "y": 100,
+                  "radius": 12
+                },
+                "distance": 1.4142135623730951,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 129024
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "detail",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 341.6,
+            "originalLoadMs": 1255.6,
+            "fullAvailableMs": 1597.2,
+            "wallToOriginalMs": 2091.6,
+            "previewResourceMs": 224.7,
+            "originalResourceMs": 1158.4
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 129024,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 129024,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.339a1068-6a12-409e-8f9a-ae2bd2e6ed06",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 272,
+              "y": 99
+            },
+            "witness": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 273,
+              "y": 100,
+              "radius": 12
+            },
+            "distance": 1.4142135623730951,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 448,
+                  "height": 288
+                },
+                "originalValue": 123
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.339a1068-6a12-409e-8f9a-ae2bd2e6ed06",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 272,
+                  "y": 99
+                },
+                "witness": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 273,
+                  "y": 100,
+                  "radius": 12
+                },
+                "distance": 1.4142135623730951,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 129024
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "weak-small:dense-swatch-04-knot:browse",
+      "condition": "weak-small",
+      "target": "dense-swatch-04-knot",
+      "flow": "browse",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 340.4,
+          "median": 349.6,
+          "p90": 350.7,
+          "maximum": 350.7
+        },
+        "originalLoadMs": null,
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 340.4,
+          "median": 349.6,
+          "p90": 350.7,
+          "maximum": 350.7
+        },
+        "wallToOriginalMs": null
+      },
+      "bytes": {
+        "targetPreviewBody": 13696,
+        "targetOriginalBody": 0,
+        "previewRatio": 0.1115
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "browse",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 350.7,
+            "originalLoadMs": null,
+            "fullAvailableMs": 350.7,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 244.8,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "browse",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 349.6,
+            "originalLoadMs": null,
+            "fullAvailableMs": 349.6,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 242.3,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "browse",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 340.4,
+            "originalLoadMs": null,
+            "fullAvailableMs": 340.4,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 235.8,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "weak-small:dense-swatch-04-knot:detail",
+      "condition": "weak-small",
+      "target": "dense-swatch-04-knot",
+      "flow": "detail",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 339.5,
+          "median": 343.4,
+          "p90": 361.2,
+          "maximum": 361.2
+        },
+        "originalLoadMs": {
+          "count": 3,
+          "minimum": 1188.3,
+          "median": 1190.1,
+          "p90": 1197.6,
+          "maximum": 1197.6
+        },
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 1529.6,
+          "median": 1531.7,
+          "p90": 1558.8,
+          "maximum": 1558.8
+        },
+        "wallToOriginalMs": {
+          "count": 3,
+          "minimum": 2022.5,
+          "median": 2025.5,
+          "p90": 2026,
+          "maximum": 2026
+        }
+      },
+      "bytes": {
+        "targetPreviewBody": 13696,
+        "targetOriginalBody": 122880,
+        "previewRatio": 0.1115
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "detail",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 339.5,
+            "originalLoadMs": 1190.1,
+            "fullAvailableMs": 1529.6,
+            "wallToOriginalMs": 2022.5,
+            "previewResourceMs": 235.3,
+            "originalResourceMs": 1117.4
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 122880,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 122880,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.aa2e18c3-d9a6-4160-9502-3c4da25b82ad",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 110,
+              "y": 201
+            },
+            "witness": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 111,
+              "y": 201,
+              "radius": 13
+            },
+            "distance": 1,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 8
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 384,
+                  "height": 320
+                },
+                "originalValue": 170
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.aa2e18c3-d9a6-4160-9502-3c4da25b82ad",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 110,
+                  "y": 201
+                },
+                "witness": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 111,
+                  "y": 201,
+                  "radius": 13
+                },
+                "distance": 1,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 8
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 122880
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "detail",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 361.2,
+            "originalLoadMs": 1197.6,
+            "fullAvailableMs": 1558.8,
+            "wallToOriginalMs": 2026,
+            "previewResourceMs": 242.6,
+            "originalResourceMs": 1109.6
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 122880,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 122880,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.389315b4-32e4-49a1-9836-66b1c1f13bd9",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 110,
+              "y": 201
+            },
+            "witness": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 111,
+              "y": 201,
+              "radius": 13
+            },
+            "distance": 1,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 8
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 384,
+                  "height": 320
+                },
+                "originalValue": 170
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.389315b4-32e4-49a1-9836-66b1c1f13bd9",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 110,
+                  "y": 201
+                },
+                "witness": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 111,
+                  "y": 201,
+                  "radius": 13
+                },
+                "distance": 1,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 8
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 122880
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "detail",
+          "condition": {
+            "name": "weak-small",
+            "label": "小屏弱网 390×844 / 1000kbps / 120ms / CPU×4"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 343.4,
+            "originalLoadMs": 1188.3,
+            "fullAvailableMs": 1531.7,
+            "wallToOriginalMs": 2025.5,
+            "previewResourceMs": 234.5,
+            "originalResourceMs": 1117.9
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 122880,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 122880,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.71368e9f-e29c-47e0-b4de-0f2db094a5e5",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 110,
+              "y": 201
+            },
+            "witness": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 111,
+              "y": 201,
+              "radius": 13
+            },
+            "distance": 1,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 8
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 384,
+                  "height": 320
+                },
+                "originalValue": 170
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.71368e9f-e29c-47e0-b4de-0f2db094a5e5",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 110,
+                  "y": 201
+                },
+                "witness": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 111,
+                  "y": 201,
+                  "radius": 13
+                },
+                "distance": 1,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 8
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 122880
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "normal:twill-swatch-02-break:browse",
+      "condition": "normal",
+      "target": "twill-swatch-02-break",
+      "flow": "browse",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 97.3,
+          "median": 99.8,
+          "p90": 99.9,
+          "maximum": 99.9
+        },
+        "originalLoadMs": null,
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 97.3,
+          "median": 99.8,
+          "p90": 99.9,
+          "maximum": 99.9
+        },
+        "wallToOriginalMs": null
+      },
+      "bytes": {
+        "targetPreviewBody": 11392,
+        "targetOriginalBody": 0,
+        "previewRatio": 0.0951
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "browse",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 99.8,
+            "originalLoadMs": null,
+            "fullAvailableMs": 99.8,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 28.1,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "browse",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 99.9,
+            "originalLoadMs": null,
+            "fullAvailableMs": 99.9,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 28.3,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "browse",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 97.3,
+            "originalLoadMs": null,
+            "fullAvailableMs": 97.3,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 28,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "normal:twill-swatch-02-break:detail",
+      "condition": "normal",
+      "target": "twill-swatch-02-break",
+      "flow": "detail",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 111.7,
+          "median": 113.3,
+          "p90": 115.6,
+          "maximum": 115.6
+        },
+        "originalLoadMs": {
+          "count": 3,
+          "minimum": 144.9,
+          "median": 145.8,
+          "p90": 160.5,
+          "maximum": 160.5
+        },
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 257.5,
+          "median": 258.2,
+          "p90": 276.1,
+          "maximum": 276.1
+        },
+        "wallToOriginalMs": {
+          "count": 3,
+          "minimum": 513,
+          "median": 515.6,
+          "p90": 534,
+          "maximum": 534
+        }
+      },
+      "bytes": {
+        "targetPreviewBody": 11392,
+        "targetOriginalBody": 119808,
+        "previewRatio": 0.0951
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "detail",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 111.7,
+            "originalLoadMs": 145.8,
+            "fullAvailableMs": 257.5,
+            "wallToOriginalMs": 515.6,
+            "previewResourceMs": 30.1,
+            "originalResourceMs": 75.3
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 119808,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 119808,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.742d0176-5c96-4e4a-a1e6-c1c870eb77bd",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 187,
+              "y": 180
+            },
+            "witness": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 187,
+              "y": 181,
+              "radius": 11
+            },
+            "distance": 1,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 416,
+                  "height": 288
+                },
+                "originalValue": 156
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.742d0176-5c96-4e4a-a1e6-c1c870eb77bd",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 187,
+                  "y": 180
+                },
+                "witness": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 187,
+                  "y": 181,
+                  "radius": 11
+                },
+                "distance": 1,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 119808
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "detail",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 113.3,
+            "originalLoadMs": 144.9,
+            "fullAvailableMs": 258.2,
+            "wallToOriginalMs": 513,
+            "previewResourceMs": 29.5,
+            "originalResourceMs": 74.5
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 119808,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 119808,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.9d21b3bd-9a34-4c5a-96c0-ad1ac399abe1",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 187,
+              "y": 180
+            },
+            "witness": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 187,
+              "y": 181,
+              "radius": 11
+            },
+            "distance": 1,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 416,
+                  "height": 288
+                },
+                "originalValue": 156
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.9d21b3bd-9a34-4c5a-96c0-ad1ac399abe1",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 187,
+                  "y": 180
+                },
+                "witness": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 187,
+                  "y": 181,
+                  "radius": 11
+                },
+                "distance": 1,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 119808
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "detail",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "twill-swatch-02-break",
+            "version": "twill",
+            "count": 8,
+            "tileId": "swatch-02",
+            "width": 416,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 115.6,
+            "originalLoadMs": 160.5,
+            "fullAvailableMs": 276.1,
+            "wallToOriginalMs": 534,
+            "previewResourceMs": 28,
+            "originalResourceMs": 80.1
+          },
+          "bytes": {
+            "targetPreviewBody": 11392,
+            "targetOriginalBody": 119808,
+            "previewRatio": 0.0951,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 119808,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.84a7ded5-8de8-4c02-9339-6a69b12689d5",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 187,
+              "y": 180
+            },
+            "witness": {
+              "tile": "swatch-02",
+              "kind": "break",
+              "x": 187,
+              "y": 181,
+              "radius": 11
+            },
+            "distance": 1,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 89
+                },
+                "previewCenterValue": 148
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-03"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-02"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 416,
+                  "height": 288
+                },
+                "originalValue": 156
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.84a7ded5-8de8-4c02-9339-6a69b12689d5",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 187,
+                  "y": 180
+                },
+                "witness": {
+                  "tile": "swatch-02",
+                  "kind": "break",
+                  "x": 187,
+                  "y": 181,
+                  "radius": 11
+                },
+                "distance": 1,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 119808
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.09508547008547008
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "normal:plain-swatch-03-stain:browse",
+      "condition": "normal",
+      "target": "plain-swatch-03-stain",
+      "flow": "browse",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 96.2,
+          "median": 112.5,
+          "p90": 116.9,
+          "maximum": 116.9
+        },
+        "originalLoadMs": null,
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 96.2,
+          "median": 112.5,
+          "p90": 116.9,
+          "maximum": 116.9
+        },
+        "wallToOriginalMs": null
+      },
+      "bytes": {
+        "targetPreviewBody": 10496,
+        "targetOriginalBody": 0,
+        "previewRatio": 0.0813
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "browse",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 96.2,
+            "originalLoadMs": null,
+            "fullAvailableMs": 96.2,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 28.9,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "browse",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 116.9,
+            "originalLoadMs": null,
+            "fullAvailableMs": 116.9,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 30.5,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "browse",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 112.5,
+            "originalLoadMs": null,
+            "fullAvailableMs": 112.5,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 30.4,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "normal:plain-swatch-03-stain:detail",
+      "condition": "normal",
+      "target": "plain-swatch-03-stain",
+      "flow": "detail",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 114.2,
+          "median": 114.5,
+          "p90": 116.4,
+          "maximum": 116.4
+        },
+        "originalLoadMs": {
+          "count": 3,
+          "minimum": 161.1,
+          "median": 163.4,
+          "p90": 164.4,
+          "maximum": 164.4
+        },
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 277.5,
+          "median": 277.6,
+          "p90": 278.9,
+          "maximum": 278.9
+        },
+        "wallToOriginalMs": {
+          "count": 3,
+          "minimum": 533.9,
+          "median": 534.3,
+          "p90": 535.8,
+          "maximum": 535.8
+        }
+      },
+      "bytes": {
+        "targetPreviewBody": 10496,
+        "targetOriginalBody": 129024,
+        "previewRatio": 0.0813
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "detail",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 114.5,
+            "originalLoadMs": 164.4,
+            "fullAvailableMs": 278.9,
+            "wallToOriginalMs": 533.9,
+            "previewResourceMs": 29.1,
+            "originalResourceMs": 85.6
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 129024,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 129024,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.64baf325-df7c-4fe3-9332-256b6d8207a0",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 273,
+              "y": 99
+            },
+            "witness": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 273,
+              "y": 100,
+              "radius": 12
+            },
+            "distance": 1,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 448,
+                  "height": 288
+                },
+                "originalValue": 123
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.64baf325-df7c-4fe3-9332-256b6d8207a0",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 273,
+                  "y": 99
+                },
+                "witness": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 273,
+                  "y": 100,
+                  "radius": 12
+                },
+                "distance": 1,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 129024
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "detail",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 116.4,
+            "originalLoadMs": 161.1,
+            "fullAvailableMs": 277.5,
+            "wallToOriginalMs": 534.3,
+            "previewResourceMs": 31.6,
+            "originalResourceMs": 83.5
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 129024,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 129024,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.5fcfc979-80f2-4567-bc66-9dd26ae45e49",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 273,
+              "y": 99
+            },
+            "witness": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 273,
+              "y": 100,
+              "radius": 12
+            },
+            "distance": 1,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 448,
+                  "height": 288
+                },
+                "originalValue": 123
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.5fcfc979-80f2-4567-bc66-9dd26ae45e49",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 273,
+                  "y": 99
+                },
+                "witness": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 273,
+                  "y": 100,
+                  "radius": 12
+                },
+                "distance": 1,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 129024
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "detail",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "plain-swatch-03-stain",
+            "version": "plain",
+            "count": 8,
+            "tileId": "swatch-03",
+            "width": 448,
+            "height": 288
+          },
+          "timings": {
+            "firstRecognizableMs": 114.2,
+            "originalLoadMs": 163.4,
+            "fullAvailableMs": 277.6,
+            "wallToOriginalMs": 535.8,
+            "previewResourceMs": 28.8,
+            "originalResourceMs": 83
+          },
+          "bytes": {
+            "targetPreviewBody": 10496,
+            "targetOriginalBody": 129024,
+            "previewRatio": 0.0813,
+            "previewSessionBody": 34176,
+            "originalSessionBody": 129024,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.3b686e83-a750-4cda-bb79-3530e3ef7fe8",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 273,
+              "y": 99
+            },
+            "witness": {
+              "tile": "swatch-03",
+              "kind": "stain",
+              "x": 273,
+              "y": 100,
+              "radius": 12
+            },
+            "distance": 1,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 5
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 82
+                },
+                "previewCenterValue": 120
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-03"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 448,
+                  "height": 288
+                },
+                "originalValue": 123
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.3b686e83-a750-4cda-bb79-3530e3ef7fe8",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 273,
+                  "y": 99
+                },
+                "witness": {
+                  "tile": "swatch-03",
+                  "kind": "stain",
+                  "x": 273,
+                  "y": 100,
+                  "radius": 12
+                },
+                "distance": 1,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 5
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 129024
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.08134920634920635
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "normal:dense-swatch-04-knot:browse",
+      "condition": "normal",
+      "target": "dense-swatch-04-knot",
+      "flow": "browse",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 111.1,
+          "median": 113.5,
+          "p90": 115.5,
+          "maximum": 115.5
+        },
+        "originalLoadMs": null,
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 111.1,
+          "median": 113.5,
+          "p90": 115.5,
+          "maximum": 115.5
+        },
+        "wallToOriginalMs": null
+      },
+      "bytes": {
+        "targetPreviewBody": 13696,
+        "targetOriginalBody": 0,
+        "previewRatio": 0.1115
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "browse",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 115.5,
+            "originalLoadMs": null,
+            "fullAvailableMs": 115.5,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 31.3,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "browse",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 111.1,
+            "originalLoadMs": null,
+            "fullAvailableMs": 111.1,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 32,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "browse",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 113.5,
+            "originalLoadMs": null,
+            "fullAvailableMs": 113.5,
+            "wallToOriginalMs": null,
+            "previewResourceMs": 30.2,
+            "originalResourceMs": null
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 0,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 0,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 0,
+            "targetTile": 0
+          },
+          "evidence": null,
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-never-fetches-original",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "browse-fetches-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "key": "normal:dense-swatch-04-knot:detail",
+      "condition": "normal",
+      "target": "dense-swatch-04-knot",
+      "flow": "detail",
+      "samples": 3,
+      "timings": {
+        "firstRecognizableMs": {
+          "count": 3,
+          "minimum": 96.2,
+          "median": 97.5,
+          "p90": 113,
+          "maximum": 113
+        },
+        "originalLoadMs": {
+          "count": 3,
+          "minimum": 144.2,
+          "median": 144.8,
+          "p90": 146.9,
+          "maximum": 146.9
+        },
+        "fullAvailableMs": {
+          "count": 3,
+          "minimum": 241,
+          "median": 244.4,
+          "p90": 257.2,
+          "maximum": 257.2
+        },
+        "wallToOriginalMs": {
+          "count": 3,
+          "minimum": 482.2,
+          "median": 496.3,
+          "p90": 512.5,
+          "maximum": 512.5
+        }
+      },
+      "bytes": {
+        "targetPreviewBody": 13696,
+        "targetOriginalBody": 122880,
+        "previewRatio": 0.1115
+      },
+      "runs": [
+        {
+          "sequence": 1,
+          "flow": "detail",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 113,
+            "originalLoadMs": 144.2,
+            "fullAvailableMs": 257.2,
+            "wallToOriginalMs": 512.5,
+            "previewResourceMs": 30.9,
+            "originalResourceMs": 73
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 122880,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 122880,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.7d49123b-c3a0-4371-83c3-8b66185c3e3b",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 111,
+              "y": 201
+            },
+            "witness": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 111,
+              "y": 201,
+              "radius": 13
+            },
+            "distance": 0,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 8
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 384,
+                  "height": 320
+                },
+                "originalValue": 170
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.7d49123b-c3a0-4371-83c3-8b66185c3e3b",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 111,
+                  "y": 201
+                },
+                "witness": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 111,
+                  "y": 201,
+                  "radius": 13
+                },
+                "distance": 0,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 8
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 122880
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "flow": "detail",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 97.5,
+            "originalLoadMs": 146.9,
+            "fullAvailableMs": 244.4,
+            "wallToOriginalMs": 482.2,
+            "previewResourceMs": 29.4,
+            "originalResourceMs": 76
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 122880,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 122880,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.ecaeb742-3668-4f18-918b-942e63cce649",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 111,
+              "y": 201
+            },
+            "witness": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 111,
+              "y": 201,
+              "radius": 13
+            },
+            "distance": 0,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 8
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 384,
+                  "height": 320
+                },
+                "originalValue": 170
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.ecaeb742-3668-4f18-918b-942e63cce649",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 111,
+                  "y": 201
+                },
+                "witness": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 111,
+                  "y": 201,
+                  "radius": 13
+                },
+                "distance": 0,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 8
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 122880
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "flow": "detail",
+          "condition": {
+            "name": "normal",
+            "label": "正常网络 1280×800 / 20000kbps / 20ms / CPU×1"
+          },
+          "target": {
+            "key": "dense-swatch-04-knot",
+            "version": "dense",
+            "count": 12,
+            "tileId": "swatch-04",
+            "width": 384,
+            "height": 320
+          },
+          "timings": {
+            "firstRecognizableMs": 96.2,
+            "originalLoadMs": 144.8,
+            "fullAvailableMs": 241,
+            "wallToOriginalMs": 496.3,
+            "previewResourceMs": 28.7,
+            "originalResourceMs": 73.7
+          },
+          "bytes": {
+            "targetPreviewBody": 13696,
+            "targetOriginalBody": 122880,
+            "previewRatio": 0.1115,
+            "previewSessionBody": 39936,
+            "originalSessionBody": 122880,
+            "previewTransferSize": 0,
+            "originalTransferSize": 0
+          },
+          "requestCounts": {
+            "previews": 3,
+            "tiles": 1,
+            "targetTile": 1
+          },
+          "evidence": {
+            "submissionId": "student-demo.577b56c0-e614-4c06-a91f-445be2b2e733",
+            "state": "submitted",
+            "revision": 2,
+            "mark": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 111,
+              "y": 201
+            },
+            "witness": {
+              "tile": "swatch-04",
+              "kind": "knot",
+              "x": 111,
+              "y": 201,
+              "radius": 13
+            },
+            "distance": 0,
+            "accuracy": {
+              "marked": 1,
+              "matched": 1,
+              "extra": 0,
+              "missed": 8
+            },
+            "reviewState": "accepted",
+            "note": "预览筛选后原始定位准确，复核通过",
+            "marksUnchanged": true
+          },
+          "checks": [
+            {
+              "name": "build-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-pixels-match",
+              "passed": true,
+              "detail": {
+                "shape": {
+                  "width": 128,
+                  "height": 107
+                },
+                "previewCenterValue": 160
+              }
+            },
+            {
+              "name": "preview-candidates-only",
+              "passed": true,
+              "detail": {
+                "candidates": "2",
+                "marks": "0"
+              }
+            },
+            {
+              "name": "switch-preview-belongs-to-other",
+              "passed": true,
+              "detail": {
+                "other": "swatch-02"
+              }
+            },
+            {
+              "name": "switch-back-preview-no-leak",
+              "passed": true,
+              "detail": {
+                "tile": "swatch-04"
+              }
+            },
+            {
+              "name": "original-pixels-match",
+              "passed": true,
+              "detail": {
+                "tile": {
+                  "width": 384,
+                  "height": 320
+                },
+                "originalValue": 170
+              }
+            },
+            {
+              "name": "one-original-mark",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "cached-original-restored",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "submitted-mark-is-original-evidence",
+              "passed": true,
+              "detail": {
+                "submissionId": "student-demo.577b56c0-e614-4c06-a91f-445be2b2e733",
+                "state": "submitted",
+                "revision": 2,
+                "mark": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 111,
+                  "y": 201
+                },
+                "witness": {
+                  "tile": "swatch-04",
+                  "kind": "knot",
+                  "x": 111,
+                  "y": 201,
+                  "radius": 13
+                },
+                "distance": 0,
+                "accuracy": {
+                  "marked": 1,
+                  "matched": 1,
+                  "extra": 0,
+                  "missed": 8
+                },
+                "reviewState": "accepted",
+                "note": "预览筛选后原始定位准确，复核通过",
+                "marksUnchanged": true
+              }
+            },
+            {
+              "name": "teacher-canvas-original-pixels",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "teacher-accepted-with-identical-evidence",
+              "passed": true,
+              "detail": {
+                "state": "accepted",
+                "revision": 2
+              }
+            },
+            {
+              "name": "all-requests-successful",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "no-browser-errors",
+              "passed": true,
+              "detail": []
+            },
+            {
+              "name": "detail-fetches-original-once",
+              "passed": true,
+              "detail": {
+                "count": 1,
+                "targetOriginalBytes": 122880
+              }
+            },
+            {
+              "name": "detail-also-fetched-preview",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "preview-byte-savings",
+              "passed": true,
+              "detail": {
+                "ratio": 0.11145833333333334
+              }
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "gates": [
+    {
+      "metric": "firstRecognizableMs.p90",
+      "scope": "weak-small:twill-swatch-02-break:browse",
+      "value": 325.2,
+      "limit": 2000,
+      "passed": true
+    },
+    {
+      "metric": "originalBytes",
+      "scope": "weak-small:twill-swatch-02-break:browse",
+      "value": 0,
+      "limit": 0,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "weak-small:twill-swatch-02-break:browse",
+      "value": 0.0951,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "fullAvailableMs.p90",
+      "scope": "weak-small:twill-swatch-02-break:detail",
+      "value": 1514,
+      "limit": 5000,
+      "passed": true
+    },
+    {
+      "metric": "originalRequestCount",
+      "scope": "weak-small:twill-swatch-02-break:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "evidenceMatchedAndReviewed",
+      "scope": "weak-small:twill-swatch-02-break:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "weak-small:twill-swatch-02-break:detail",
+      "value": 0.0951,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "firstRecognizableMs.p90",
+      "scope": "weak-small:plain-swatch-03-stain:browse",
+      "value": 380.5,
+      "limit": 2000,
+      "passed": true
+    },
+    {
+      "metric": "originalBytes",
+      "scope": "weak-small:plain-swatch-03-stain:browse",
+      "value": 0,
+      "limit": 0,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "weak-small:plain-swatch-03-stain:browse",
+      "value": 0.0813,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "fullAvailableMs.p90",
+      "scope": "weak-small:plain-swatch-03-stain:detail",
+      "value": 1597.2,
+      "limit": 5000,
+      "passed": true
+    },
+    {
+      "metric": "originalRequestCount",
+      "scope": "weak-small:plain-swatch-03-stain:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "evidenceMatchedAndReviewed",
+      "scope": "weak-small:plain-swatch-03-stain:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "weak-small:plain-swatch-03-stain:detail",
+      "value": 0.0813,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "firstRecognizableMs.p90",
+      "scope": "weak-small:dense-swatch-04-knot:browse",
+      "value": 350.7,
+      "limit": 2000,
+      "passed": true
+    },
+    {
+      "metric": "originalBytes",
+      "scope": "weak-small:dense-swatch-04-knot:browse",
+      "value": 0,
+      "limit": 0,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "weak-small:dense-swatch-04-knot:browse",
+      "value": 0.1115,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "fullAvailableMs.p90",
+      "scope": "weak-small:dense-swatch-04-knot:detail",
+      "value": 1558.8,
+      "limit": 5000,
+      "passed": true
+    },
+    {
+      "metric": "originalRequestCount",
+      "scope": "weak-small:dense-swatch-04-knot:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "evidenceMatchedAndReviewed",
+      "scope": "weak-small:dense-swatch-04-knot:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "weak-small:dense-swatch-04-knot:detail",
+      "value": 0.1115,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "firstRecognizableMs.p90",
+      "scope": "normal:twill-swatch-02-break:browse",
+      "value": 99.9,
+      "limit": 800,
+      "passed": true
+    },
+    {
+      "metric": "originalBytes",
+      "scope": "normal:twill-swatch-02-break:browse",
+      "value": 0,
+      "limit": 0,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "normal:twill-swatch-02-break:browse",
+      "value": 0.0951,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "fullAvailableMs.p90",
+      "scope": "normal:twill-swatch-02-break:detail",
+      "value": 276.1,
+      "limit": 1500,
+      "passed": true
+    },
+    {
+      "metric": "originalRequestCount",
+      "scope": "normal:twill-swatch-02-break:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "evidenceMatchedAndReviewed",
+      "scope": "normal:twill-swatch-02-break:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "normal:twill-swatch-02-break:detail",
+      "value": 0.0951,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "firstRecognizableMs.p90",
+      "scope": "normal:plain-swatch-03-stain:browse",
+      "value": 116.9,
+      "limit": 800,
+      "passed": true
+    },
+    {
+      "metric": "originalBytes",
+      "scope": "normal:plain-swatch-03-stain:browse",
+      "value": 0,
+      "limit": 0,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "normal:plain-swatch-03-stain:browse",
+      "value": 0.0813,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "fullAvailableMs.p90",
+      "scope": "normal:plain-swatch-03-stain:detail",
+      "value": 278.9,
+      "limit": 1500,
+      "passed": true
+    },
+    {
+      "metric": "originalRequestCount",
+      "scope": "normal:plain-swatch-03-stain:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "evidenceMatchedAndReviewed",
+      "scope": "normal:plain-swatch-03-stain:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "normal:plain-swatch-03-stain:detail",
+      "value": 0.0813,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "firstRecognizableMs.p90",
+      "scope": "normal:dense-swatch-04-knot:browse",
+      "value": 115.5,
+      "limit": 800,
+      "passed": true
+    },
+    {
+      "metric": "originalBytes",
+      "scope": "normal:dense-swatch-04-knot:browse",
+      "value": 0,
+      "limit": 0,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "normal:dense-swatch-04-knot:browse",
+      "value": 0.1115,
+      "limit": 0.25,
+      "passed": true
+    },
+    {
+      "metric": "fullAvailableMs.p90",
+      "scope": "normal:dense-swatch-04-knot:detail",
+      "value": 257.2,
+      "limit": 1500,
+      "passed": true
+    },
+    {
+      "metric": "originalRequestCount",
+      "scope": "normal:dense-swatch-04-knot:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "evidenceMatchedAndReviewed",
+      "scope": "normal:dense-swatch-04-knot:detail",
+      "value": 1,
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "metric": "previewRatio",
+      "scope": "normal:dense-swatch-04-knot:detail",
+      "value": 0.1115,
+      "limit": 0.25,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -99,7 +99,18 @@ export function verifyBoundaries(sample,manifest,actions) {
   const analysisRequests = sample.timeline.resources.filter(row => row.name.startsWith('js/') && row.step === 'idle');
   if (analysisRequests.length) throw new Error('空闲阶段出现脚本传输');
   const tileRequests = sample.http.filter(row => row.path.startsWith('/tiles/'));
-  if (!tileRequests.length || tileRequests.some(row => row.bytes <= 0)) throw new Error('未观察到实际图块');
+  const previewRequests = sample.http.filter(row => row.path.startsWith('/previews/'));
+  const browseOnly = actions.includes('preview') && !actions.includes('inspect');
+  if (browseOnly) {
+    if (tileRequests.length) throw new Error('只浏览预览阶段传输了完整原图：' +
+      tileRequests.map(row => row.path).join(','));
+    if (!previewRequests.length || previewRequests.some(row => row.bytes <= 0)) {
+      throw new Error('未观察到有效的低成本预览');
+    }
+  } else if (!tileRequests.length || tileRequests.some(row => row.bytes <= 0)) {
+    throw new Error('未观察到实际图块');
+  }
+  if (previewRequests.some(row => ![200].includes(row.status))) throw new Error('预览请求未成功');
 }
 
 export function totals(sample) {

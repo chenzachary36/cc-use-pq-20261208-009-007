@@ -7,6 +7,10 @@ const spots = ['断纱', '污点', '结节'];
 export const labels = Object.freeze({break: spots[0], stain: spots[1], knot: spots[2]});
 export const versions = Object.keys(profiles);
 
+// 预览固定按最长边降采样，使不同布面与图块尺寸下的首传字节都有上界；
+// 预览只表达区域的大致明暗特征，精确标注始终使用 /tiles 的原始像素。
+export const PREVIEW_LONG_EDGE = 128;
+
 function validCount(value) {
   if (!Number.isInteger(value) || value < 4 || value > 36) {
     throw new RangeError('练习图块数量须为 4–36');
@@ -52,7 +56,24 @@ export function overview(roll) {
   return {
     id: roll.id,
     title: roll.title,
-    tiles: roll.tiles.map(({id, width, height}) => ({id, width, height})),
+    tiles: roll.tiles.map(({id, width, height}) => ({
+      id, width, height, preview: previewShape({width, height}),
+    })),
+  };
+}
+
+export function previewShape(tile, longEdge = PREVIEW_LONG_EDGE) {
+  if (!Number.isInteger(longEdge) || longEdge < 16 || longEdge > 1024) {
+    throw new RangeError('预览边长无效');
+  }
+  if (!tile || !Number.isInteger(tile.width) || !Number.isInteger(tile.height) ||
+      tile.width < 1 || tile.height < 1) {
+    throw new RangeError('图块尺寸无效');
+  }
+  const scale = longEdge / Math.max(tile.width, tile.height);
+  return {
+    width: Math.max(1, Math.min(tile.width, Math.round(tile.width * scale))),
+    height: Math.max(1, Math.min(tile.height, Math.round(tile.height * scale))),
   };
 }
 
@@ -87,6 +108,42 @@ export function renderTile(roll, id) {
     }
   }
   return pixels;
+}
+
+// 从同一幅原始渲染做面积平均降采样：预览像素是对应原始区块的均值，
+// 因此暗断纱/污点与亮结节仍表现为可辨认的区域特征，且与原始图同源。
+export function renderPreview(roll, id, longEdge = PREVIEW_LONG_EDGE) {
+  const tile = roll.tiles.find(item => item.id === id);
+  if (!tile) throw new Error('找不到图块');
+  const full = renderTile(roll, id);
+  const {width: previewWidth, height: previewHeight} = previewShape(tile, longEdge);
+  const preview = new Uint8Array(previewWidth * previewHeight);
+  for (let py = 0; py < previewHeight; py++) {
+    const sourceY0 = Math.floor(py * tile.height / previewHeight);
+    const sourceY1 = Math.max(sourceY0 + 1, Math.floor((py + 1) * tile.height / previewHeight));
+    for (let px = 0; px < previewWidth; px++) {
+      const sourceX0 = Math.floor(px * tile.width / previewWidth);
+      const sourceX1 = Math.max(sourceX0 + 1, Math.floor((px + 1) * tile.width / previewWidth));
+      let sum = 0;
+      for (let y = sourceY0; y < sourceY1; y++) {
+        const row = y * tile.width;
+        for (let x = sourceX0; x < sourceX1; x++) sum += full[row + x];
+      }
+      const area = (sourceY1 - sourceY0) * (sourceX1 - sourceX0);
+      preview[py * previewWidth + px] = Math.round(sum / area);
+    }
+  }
+  return preview;
+}
+
+// 把预览坐标换算回原始图坐标（取降采样区块的起点），仅用于候选待查点。
+export function previewToOriginal(tile, preview, point) {
+  return {
+    x: Math.max(0, Math.min(tile.width - 1,
+      Math.floor(point.x * tile.width / preview.width))),
+    y: Math.max(0, Math.min(tile.height - 1,
+      Math.floor(point.y * tile.height / preview.height))),
+  };
 }
 
 export function canonicalMarks(roll, input) {

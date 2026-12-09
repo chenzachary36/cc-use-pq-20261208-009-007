@@ -1,0 +1,131 @@
+布面质检实训台发布验收
+预算通过
+
+inline 02ca7e2f83eb789037eb38f0fdd4c1e4c4aa76bc745d45af23fc24ef79f4a70a
+  PASS initialGzip 7850.00 / 12000
+  PASS allScriptGzip 8567.00 / 24000
+preview-mobile Chromium 141.0.7390.37
+  PASS homeMs 395.40 / 5000
+  PASS homeBytes 23948.00 / 205000
+  PASS previewMs 441.90 / 6000
+  PASS previewBytes 11692.00 / 60000
+  PASS blocking 0.00 / 600
+  PASS workerBytes 0.00 / 9000
+preview-desktop Chromium 141.0.7390.37
+  PASS homeMs 119.70 / 5000
+  PASS homeBytes 25681.00 / 205000
+  PASS previewMs 376.40 / 6000
+  PASS previewBytes 13996.00 / 60000
+  PASS blocking 0.00 / 600
+  PASS workerBytes 0.00 / 9000
+manual-mobile Chromium 141.0.7390.37
+  PASS homeMs 394.10 / 5000
+  PASS homeBytes 23948.00 / 205000
+  PASS inspectMs 845.80 / 5000
+  PASS submitMs 169.10 / 4000
+  PASS blocking 0.00 / 600
+  PASS workerBytes 0.00 / 9000
+assisted-review Chromium 141.0.7390.37
+  PASS homeMs 123.90 / 5000
+  PASS homeBytes 24588.00 / 205000
+  PASS inspectMs 386.80 / 5000
+  PASS analysisMs 100.70 / 3000
+  PASS submitMs 114.80 / 4000
+  PASS teacherMs 369.90 / 7000
+  PASS blocking 0.00 / 600
+  PASS workerBytes 717.00 / 9000
+clean-check Chromium 141.0.7390.37
+  PASS homeMs 198.20 / 5000
+  PASS homeBytes 25359.00 / 205000
+  PASS inspectMs 386.80 / 5000
+  PASS analysisMs 101.90 / 3000
+  PASS blocking 0.00 / 600
+  PASS workerBytes 717.00 / 9000
+
+modular f0ab2ab2cebf67d0a7211f1f7f64643e185f0eaaddf5f6a9f1e56fd147bb3227
+  PASS initialGzip 5792.00 / 12000
+  PASS allScriptGzip 9421.00 / 24000
+preview-mobile Chromium 141.0.7390.37
+  PASS homeMs 388.40 / 5000
+  PASS homeBytes 21890.00 / 205000
+  PASS previewMs 444.70 / 6000
+  PASS previewBytes 11692.00 / 60000
+  PASS blocking 0.00 / 600
+  PASS workerBytes 0.00 / 9000
+preview-desktop Chromium 141.0.7390.37
+  PASS homeMs 130.80 / 5000
+  PASS homeBytes 23623.00 / 205000
+  PASS previewMs 374.00 / 6000
+  PASS previewBytes 13996.00 / 60000
+  PASS blocking 0.00 / 600
+  PASS workerBytes 0.00 / 9000
+manual-mobile Chromium 141.0.7390.37
+  PASS homeMs 377.20 / 5000
+  PASS homeBytes 21890.00 / 205000
+  PASS inspectMs 862.50 / 5000
+  PASS submitMs 165.20 / 4000
+  PASS blocking 0.00 / 600
+  PASS workerBytes 0.00 / 9000
+assisted-review Chromium 141.0.7390.37
+  PASS homeMs 123.70 / 5000
+  PASS homeBytes 22530.00 / 205000
+  PASS inspectMs 323.30 / 5000
+  PASS analysisMs 117.60 / 3000
+  PASS submitMs 117.90 / 4000
+  PASS teacherMs 380.70 / 7000
+  PASS blocking 0.00 / 600
+  PASS workerBytes 717.00 / 9000
+clean-check Chromium 141.0.7390.37
+  PASS homeMs 213.20 / 5000
+  PASS homeBytes 23301.00 / 205000
+  PASS inspectMs 382.50 / 5000
+  PASS analysisMs 115.70 / 3000
+  PASS blocking 0.00 / 600
+  PASS workerBytes 717.00 / 9000
+
+首屏 gzip 候选减基线 -2058 字节
+preview-mobile
+  homeMs -7.00
+  homeBytes -2058.00
+  previewMs 2.80
+  previewBytes 0.00
+  blocking 0.00
+  workerBytes 0.00
+preview-desktop
+  homeMs 11.10
+  homeBytes -2058.00
+  previewMs -2.40
+  previewBytes 0.00
+  blocking 0.00
+  workerBytes 0.00
+manual-mobile
+  homeMs -16.90
+  homeBytes -2058.00
+  inspectMs 16.70
+  inspectBytes 0.00
+  submitMs -3.90
+  submitBytes 0.00
+  blocking 0.00
+  workerBytes 0.00
+assisted-review
+  homeMs -0.20
+  homeBytes -2058.00
+  inspectMs -63.50
+  inspectBytes 0.00
+  analysisMs 16.90
+  analysisBytes 1625.00
+  submitMs 3.10
+  submitBytes 0.00
+  teacherMs 10.80
+  teacherBytes 1887.00
+  blocking 0.00
+  workerBytes 0.00
+clean-check
+  homeMs 15.00
+  homeBytes -2058.00
+  inspectMs -4.30
+  inspectBytes 0.00
+  analysisMs 13.80
+  analysisBytes 1625.00
+  blocking 0.00
+  workerBytes 0.00

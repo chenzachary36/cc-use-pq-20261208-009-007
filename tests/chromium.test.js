@@ -15,6 +15,7 @@ const scenarios=[
   {name:'handheld',version:'twill',actions:['inspect','submit'],width:390,height:760,cpu:2},
   {name:'full-cycle',version:'plain',actions:['inspect','analyze','submit','review'],tile:2},
   {name:'clean',version:'dense',actions:['inspect','analyze'],tile:1},
+  {name:'preview-only',version:'dense',actions:['preview'],tile:4,width:390,height:780,cpu:3,throughput:1000,latency:120},
 ];
 before(async()=>{
   dir=await mkdtemp(path.join(os.tmpdir(),'loom-browser-'));
@@ -24,21 +25,32 @@ before(async()=>{
 });
 after(()=>rm(dir,{recursive:true,force:true}));
 
-test('Chromium paints grayscale tiles, records annotations and reviews only activated chunks',()=>{
+test('Chromium paints preview then original tiles, records annotations and reviews only activated chunks',()=>{
   const [eager,split]=report.evidence;
   assert.equal(report.results.length,2);
   assert.ok(report.comparison.initialGzipDelta<0);
   assert.equal(eager.manifest.worker,split.manifest.worker);
+  const workByName = Object.fromEntries(report.results[1].scenarios.map(scenario=>[scenario.work.name,scenario.work]));
   for(const [i,item] of split.samples.entries()) {
     assert.equal(item.browser,eager.samples[i].browser);
     assert.deepEqual(item.observed,eager.samples[i].observed);
-    assert.ok(item.timeline.resources.some(row=>row.name.startsWith('tiles/')&&row.decoded>90000));
+    const actions = workByName[item.workload].actions;
+    if (actions.includes('inspect')) {
+      assert.ok(item.timeline.resources.some(row=>row.name.startsWith('tiles/')&&row.decoded>90000));
+    } else {
+      assert.ok(!item.http.some(row=>row.path.startsWith('/tiles/')), '纯预览工况不得请求完整原图');
+      assert.ok(item.http.some(row=>row.path.startsWith('/previews/')&&row.bytes>5000));
+    }
+    assert.ok(item.timeline.resources.some(row=>row.name.startsWith('previews/')&&row.decoded>5000));
     assert.ok(item.timeline.resources.some(row=>row.name===split.manifest.shell&&row.step==='home'));
     assert.ok(item.http.every(row=>row.status===200||row.status===204));
     assert.ok(item.timeline.navigation>0);
   }
-  const [manual,full,clean]=split.samples;
+  const byName = Object.fromEntries(split.samples.map(item=>[item.workload,item]));
+  const manual=byName.handheld,full=byName['full-cycle'],clean=byName.clean,previewOnly=byName['preview-only'];
   assert.equal(manual.observed.mark.tile,'swatch-02');
+  assert.equal(manual.observed.inspect.tile,'swatch-02');
+  assert.equal(manual.observed.inspect.witness.kind,'break');
   assert.equal(manual.observed.flagged,undefined);
   assert.equal(manual.workerBytes,0);
   assert.ok(!manual.timeline.resources.some(row=>[split.manifest.features.review,split.manifest.features.analysis].includes(row.name)));
@@ -51,6 +63,12 @@ test('Chromium paints grayscale tiles, records annotations and reviews only acti
   assert.equal(clean.observed.flagged,0);
   assert.equal(clean.observed.mark,undefined);
   assert.ok(!clean.http.some(row=>row.path==='/api/submissions'));
+  assert.equal(previewOnly.observed.browse.tile,'swatch-04');
+  assert.equal(previewOnly.observed.browse.candidates,3);
+  assert.ok(previewOnly.http.every(row=>!row.path.startsWith('/tiles/')));
+  const previewRow = previewOnly.http.find(row=>row.path.startsWith('/previews/')&&row.path.endsWith('/swatch-04'));
+  assert.ok(previewRow.bytes>5000 && previewRow.bytes<30000);
+  assert.equal(previewOnly.timeline.segments.map(segment=>segment.step).join(','),'home,preview');
 });
 
 test('actual report preserves raw observations and catches inconsistencies',async()=>{
@@ -81,7 +99,7 @@ test('budget distribution uses complete populations and keeps failed byte target
   const work=report.results[1].scenarios.map(item=>item.work);
   const failed=evaluate(release.manifest,work,release.samples,{homeBytes:1,initialGzip:1});
   assert.equal(failed.passed,false);
-  assert.ok(failed.scenarios.every(item=>item.gates.find(row=>row.metric==='homeBytes').value>90000));
+  assert.ok(failed.scenarios.every(item=>item.gates.find(row=>row.metric==='homeBytes').value>10000));
   assert.ok(failed.scenarios[0].gates.some(row=>row.metric==='homeBytes'&&!row.passed));
   assert.ok(failed.checks.some(row=>row.metric==='initialGzip'&&!row.passed));
   assert.equal(distribution([3,7,9,2,10]).median,7);
@@ -98,7 +116,7 @@ test('budget distribution uses complete populations and keeps failed byte target
   assert.ok(totals(release.samples[1]).teacherBytes>0);
 });
 
-test('manual instrument supports multi-tile marks, undo, analysis then new tile',async()=>{
+test('manual instrument supports preview browse, original annotation, undo, analysis then new tile',async()=>{
   const root=path.join(dir,'manual');
   await compile(root);
   const service=await startMill(root,{tileDelay:35});
@@ -107,12 +125,25 @@ test('manual instrument supports multi-tile marks, undo, analysis then new tile'
     const page=await browser.newPage({viewport:{width:420,height:720}});
     await page.goto(service.url);
     await page.waitForFunction(()=>document.body.dataset.ready==='true');
+    await page.waitForFunction(()=>document.querySelector('#swatch').dataset.precision==='preview');
     assert.equal(await page.locator('#review-open').count(),0);
     const swatch=page.locator('#swatch');
+    // 预览阶段点击只登记候选待查点，不产生正式标记，也不能开启原始分析
+    await swatch.click({position:{x:40,y:30}});
+    assert.equal(await page.locator('#candidate-count').getAttribute('data-amount'),'1');
+    assert.equal(await page.locator('#mark-count').getAttribute('data-amount'),'0');
+    assert.equal(await swatch.getAttribute('data-precision'),'preview');
+    assert.equal(await page.locator('#analysis-open').isDisabled(),true);
+    // 显式继续确认原始细节后，同一区域按原始精度标注
+    await page.locator('#detail-open').click();
+    await page.waitForFunction(()=>document.querySelector('#swatch').dataset.precision==='original');
     await swatch.click({position:{x:40,y:30}});
     assert.equal(await page.locator('#mark-count').getAttribute('data-amount'),'1');
     await page.locator('#tiles [data-tile="swatch-02"]').click();
     await page.waitForFunction(()=>document.querySelector('#swatch').dataset.tile==='swatch-02');
+    await page.waitForFunction(()=>document.querySelector('#swatch').dataset.precision==='preview');
+    await page.locator('#detail-open').click();
+    await page.waitForFunction(()=>document.querySelector('#swatch').dataset.precision==='original');
     await page.locator('#classify').selectOption('stain');
     await swatch.click({position:{x:40,y:35}});
     assert.equal(await page.locator('#mark-count').getAttribute('data-amount'),'2');
@@ -128,6 +159,7 @@ test('manual instrument supports multi-tile marks, undo, analysis then new tile'
     assert.ok(before>after);
     await page.locator('#tiles [data-tile="swatch-03"]').click();
     await page.waitForFunction(()=>document.querySelector('#swatch').dataset.tile==='swatch-03');
+    await page.waitForFunction(()=>document.querySelector('#swatch').dataset.precision==='preview');
     assert.equal(await page.locator('#analysis-result').count(),0);
     await page.locator('#submit').click();
     await page.waitForFunction(()=>document.querySelector('#status').dataset.receipt);
@@ -157,9 +189,11 @@ test('actual viewport and delay change stage timing while preserving selected ti
   try {
     const scenario=workload({name:'slower-tile',actions:['inspect','analyze'],tile:3,tileDelay:180,width:390,height:744});
     const value=await runJourney(browser,root,scenario,1);
-    const image=value.http.find(row=>row.path.endsWith('/swatch-03'));
+    const image=value.http.find(row=>row.path.startsWith('/tiles/')&&row.path.endsWith('/swatch-03'));
+    const preview=value.http.find(row=>row.path.startsWith('/previews/')&&row.path.endsWith('/swatch-03'));
     assert.equal(value.observed.inspect.tile,'swatch-03');
     assert.ok(image.bytes>100000);
+    assert.ok(preview.bytes<30000);
     assert.ok(image.elapsed>=170);
     assert.ok(totals(value).inspectMs>=170);
     assert.equal(value.timeline.segments.map(row=>row.step).join(','),'home,inspect,analysis');

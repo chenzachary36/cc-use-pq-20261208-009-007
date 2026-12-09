@@ -5,7 +5,7 @@ import {gzipSync} from 'node:zlib';
 import {setTimeout as pause} from 'node:timers/promises';
 import {screen} from './screen.js';
 import {openRecords,RecordProblem,receipt} from './submissions.js';
-import {makeRoll,overview,renderTile} from './pattern.js';
+import {makeRoll,overview,renderTile,renderPreview} from './pattern.js';
 import {readRelease} from '../lab/publish.js';
 
 function send(response,status,content,type,headers={}) {
@@ -70,6 +70,7 @@ export async function startMill(folder,options={}) {
   }
   const requests = [];
   const sockets = new Set();
+  const previewPixels = new Map();
   async function handle(request,response,uri) {
     const route = uri.pathname;
     if (request.method === 'GET') {
@@ -90,6 +91,18 @@ export async function startMill(folder,options={}) {
         if (delay) await pause(delay);
         if (!pixels.has(id)) pixels.set(id,Buffer.from(renderTile(roll,id)));
         send(response,200,pixels.get(id),'application/octet-stream',{'Cache-Control':'private, max-age=300'});
+        return;
+      }
+      if (route.startsWith('/previews/')) {
+        const [, , version, id, extra] = route.split('/');
+        if (version !== roll.id || extra !== undefined || !roll.tiles.some(tile => tile.id === id)) {
+          throw new RecordProblem(404,'找不到该版练习预览');
+        }
+        if (delay) await pause(delay);
+        if (!previewPixels.has(id)) previewPixels.set(id,Buffer.from(renderPreview(roll,id)));
+        send(response,200,previewPixels.get(id),'application/octet-stream',{
+          'Cache-Control':'private, max-age=300','X-Loom-Image':'preview',
+        });
         return;
       }
       if (route === '/api/reviews') {

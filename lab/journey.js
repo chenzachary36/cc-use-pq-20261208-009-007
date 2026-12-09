@@ -2,7 +2,7 @@ import {chromium} from 'playwright-core';
 import {access} from 'node:fs/promises';
 import {startMill} from '../mill/server.js';
 import {analyzePixels} from '../workbench/tools/histogram.js';
-import {renderTile} from '../mill/pattern.js';
+import {renderTile,renderPreview,previewShape} from '../mill/pattern.js';
 import {observe,browserEntries,parseTimeline} from './trace.js';
 
 const executable = '/ms-playwright/chromium-1194/chrome-linux/chrome';
@@ -49,27 +49,107 @@ async function runStep(page,segments,step,run) {
   return result;
 }
 
-async function canvasCenter(page) {
-  return page.locator('#swatch').evaluate(canvas => {
+async function settleFrames(page) {
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+}
+
+async function waitPrecision(page,tileId,precision) {
+  await page.waitForFunction(([id,mode]) => {
+    const canvas = document.querySelector('#swatch');
+    return canvas.dataset.tile === id && canvas.dataset.precision === mode;
+  },[tileId,precision]);
+  await settleFrames(page);
+}
+
+async function canvasRead(page,selector='#swatch') {
+  return page.locator(selector).evaluate(canvas => {
     const pixel = canvas.getContext('2d').getImageData(
       Math.floor(canvas.width / 2),Math.floor(canvas.height / 2),1,1).data;
     return [canvas.width,canvas.height,pixel[0],pixel[1],pixel[2],pixel[3]];
   });
 }
 
-async function inspect(page,tile,roll) {
-  await page.locator('[data-tile="' + tile.id + '"]').first().click();
-  await page.waitForFunction(id => {
-    const canvas = document.querySelector('#swatch');
-    return canvas.dataset.tile === id && canvas.dataset.ready === 'true';
-  },tile.id);
-  const value = renderTile(roll,tile.id)[Math.floor(tile.height / 2) * tile.width + Math.floor(tile.width / 2)];
-  check(await canvasCenter(page),[tile.width,tile.height,value,value,value,255],'实际可见图块像素');
+function centerIndex(shape) {
+  return Math.floor(shape.height / 2) * shape.width + Math.floor(shape.width / 2);
+}
+
+async function checkPreviewCenter(page,tile,roll,info) {
+  const shape = previewShape(tile);
+  const preview = renderPreview(roll,tile.id);
+  const value = preview[centerIndex(shape)];
+  check(await canvasRead(page),[shape.width,shape.height,value,value,value,255],info ?? '实际预览像素');
+  return value;
+}
+
+async function checkOriginalCenter(page,tile,roll) {
+  const value = renderTile(roll,tile.id)[centerIndex(tile)];
+  check(await canvasRead(page),[tile.width,tile.height,value,value,value,255],'实际可见图块原始像素');
+  return value;
+}
+
+// 以画布包围盒的分数位置发起真实鼠标点击（坐标按显示缩放换算）。
+async function clickCanvasFraction(page,fx,fy) {
   const swatch = page.locator('#swatch');
   await swatch.scrollIntoViewIfNeeded();
-  await swatch.click({position:{x:36,y:32}});
-  check(await page.locator('#mark-count').getAttribute('data-amount'),'1','实际标记数量');
-  return {tile:tile.id,center:value};
+  const box = await swatch.boundingBox();
+  await page.mouse.click(box.x + box.width * fx,box.y + box.height * fy);
+}
+
+// 点击指定的原始画布像素中心，使页面 position() 反算回同一原始坐标。
+async function clickOriginalPixel(page,pixelX,pixelY) {
+  const point = await page.locator('#swatch').evaluate((canvas,[px,py]) => {
+    const box = canvas.getBoundingClientRect();
+    return {
+      x:box.left + (px + 0.5) / canvas.width * box.width,
+      y:box.top + (py + 0.5) / canvas.height * box.height,
+    };
+  },[pixelX,pixelY]);
+  await page.mouse.click(point.x,point.y);
+}
+
+async function candidateCount(page) {
+  return Number(await page.locator('#candidate-count').getAttribute('data-amount'));
+}
+
+// 操作一：只浏览低成本预览，选待查点并在不同图块间切换，全程不请求原始图。
+async function browse(page,tile,roll) {
+  await page.locator('[data-tile="' + tile.id + '"]').first().click();
+  await waitPrecision(page,tile.id,'preview');
+  const previewCenter = await checkPreviewCenter(page,tile,roll,'浏览预览像素');
+  await clickCanvasFraction(page,0.26,0.34);
+  await clickCanvasFraction(page,0.66,0.60);
+  check(await candidateCount(page),2,'预览候选数量');
+  const other = roll.tiles.find(item => item.id !== tile.id);
+  await page.locator('[data-tile="' + other.id + '"]').click();
+  await waitPrecision(page,other.id,'preview');
+  await checkPreviewCenter(page,other,roll,'切换后预览属于新图块');
+  await clickCanvasFraction(page,0.42,0.42);
+  check(await candidateCount(page),3,'跨图块候选累计');
+  await page.locator('[data-tile="' + tile.id + '"]').click();
+  await waitPrecision(page,tile.id,'preview');
+  await checkPreviewCenter(page,tile,roll,'切回后预览仍属于目标图块');
+  return {tile:tile.id,previewCenter,candidates:3,other:other.id};
+}
+
+// 操作二：先看预览，再显式载入同一区域的原始像素，按瑕疵真值位置精确标注。
+async function inspect(page,tile,roll) {
+  await page.locator('[data-tile="' + tile.id + '"]').first().click();
+  await waitPrecision(page,tile.id,'preview');
+  const previewCenter = await checkPreviewCenter(page,tile,roll,'确认前预览像素');
+  await clickCanvasFraction(page,0.30,0.35);
+  check(await candidateCount(page),1,'预览阶段只登记候选');
+  const witness = tile.witnesses[0];
+  if (witness) await page.locator('#classify').selectOption(witness.kind);
+  await page.locator('#detail-open').click();
+  await waitPrecision(page,tile.id,'original');
+  const center = await checkOriginalCenter(page,tile,roll);
+  if (witness) {
+    await clickOriginalPixel(page,witness.x,witness.y);
+  } else {
+    await page.locator('#swatch').click({position:{x:36,y:32}});
+  }
+  check(await page.locator('#mark-count').getAttribute('data-amount'),'1','实际原始精度标记数量');
+  return {tile:tile.id,center,previewCenter,witness:witness ? {kind:witness.kind,x:witness.x,y:witness.y} : null};
 }
 
 async function analyze(page,tile,roll) {
@@ -98,6 +178,8 @@ async function review(page,source,id,tile) {
   await page.waitForFunction(id => document.querySelector('#review-detail')?.dataset.record === id,id);
   await page.locator('[data-preview="' + tile.id + '"]').click();
   await page.waitForFunction(id => document.querySelector('#review-canvas')?.dataset.tile === id,tile.id);
+  const value = renderTile(source.roll,tile.id)[centerIndex(tile)];
+  check(await canvasRead(page,'#review-canvas'),[tile.width,tile.height,value,value,value,255],'教师看到原始图块像素');
   await page.locator('#teacher-note').fill('样本复核完成');
   await page.locator('#decision-accepted').click();
   await page.locator('#review-list [data-state="accepted"]').waitFor();
@@ -130,7 +212,9 @@ export async function runJourney(browser,folder,workload,sequence) {
     const observed = {roll:source.roll.id};
     let submission;
     for (const action of workload.actions) {
-      if (action === 'inspect') {
+      if (action === 'preview') {
+        observed.browse = await runStep(page,segments,'preview',() => browse(page,tile,source.roll));
+      } else if (action === 'inspect') {
         observed.inspect = await runStep(page,segments,'inspect',() => inspect(page,tile,source.roll));
       } else if (action === 'analyze') {
         observed.flagged = await runStep(page,segments,'analysis',() => analyze(page,tile,source.roll));

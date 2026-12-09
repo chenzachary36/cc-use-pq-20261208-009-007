@@ -4,14 +4,15 @@ import {compile,releaseSize} from './lab/publish.js';
 import {startMill} from './mill/server.js';
 import {audit,summarize,verifyReport} from './lab/audit.js';
 import {standardPlan} from './lab/workloads.js';
+import {runPreviewComparison,summarizePreview} from './lab/preview-compare.js';
 
 const {positionals,values} = parseArgs({allowPositionals:true,options:{
   mode:{type:'string'},output:{type:'string'},config:{type:'string'},folder:{type:'string'},
-  records:{type:'string'},report:{type:'string'},port:{type:'string'},
+  records:{type:'string'},report:{type:'string'},port:{type:'string'},samples:{type:'string'},
 }});
 
 async function main() {
-  if (positionals.length !== 1) throw new Error('可用命令：build、serve、accept、report');
+  if (positionals.length !== 1) throw new Error('可用命令：build、serve、accept、report、preview');
   const [name] = positionals;
   const config = values.config ? JSON.parse(await readFile(values.config,'utf8')) : {};
   if (name === 'build') {
@@ -34,6 +35,16 @@ async function main() {
     const report = JSON.parse(await readFile(values.report,'utf8'));
     verifyReport(report);
     console.log(summarize(report));
+    if (!report.passed) process.exitCode = 2;
+  } else if (name === 'preview') {
+    const config = values.config ? JSON.parse(await readFile(values.config,'utf8')) : {};
+    const samples = Number(values.samples ?? config.samples ?? 2);
+    if (!Number.isInteger(samples) || samples < 1 || samples > 5) throw new Error('样本数须为 1–5 的整数');
+    const {report,directory} = await runPreviewComparison({
+      output:values.output ?? config.output ?? 'results/preview',samples,
+    });
+    console.log(summarizePreview(report));
+    console.log(directory);
     if (!report.passed) process.exitCode = 2;
   } else throw new Error('不支持命令 ' + name);
 }

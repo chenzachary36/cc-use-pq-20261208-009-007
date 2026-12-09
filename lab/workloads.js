@@ -11,10 +11,14 @@ function range(value,min,max,key,integer=true) {
 export function workload(raw) {
   if (!raw || !/^[a-z][a-z0-9-]{0,39}$/.test(raw.name)) throw new Error('需要工况编号');
   const actions = raw.actions ?? ['inspect'];
-  if (!Array.isArray(actions) || actions[0] !== 'inspect' ||
-      actions.some(item => !['inspect','analyze','submit','review'].includes(item)) ||
+  const allowed = ['preview','inspect','analyze','submit','review'];
+  if (!Array.isArray(actions) || !actions.length ||
+      !['preview','inspect'].includes(actions[0]) ||
+      actions.some(item => !allowed.includes(item)) ||
       new Set(actions).size !== actions.length ||
-      (actions.includes('review') && (!actions.includes('submit') || actions.at(-1) !== 'review'))) {
+      (actions.includes('review') && (!actions.includes('submit') || actions.at(-1) !== 'review')) ||
+      (actions.includes('submit') && !actions.includes('inspect')) ||
+      (actions.includes('analyze') && !actions.includes('inspect'))) {
     throw new Error('无效操作轨迹');
   }
   const roll = makeRoll({version:raw.version,count:raw.count});
@@ -39,6 +43,8 @@ export function validatePlan(items) {
 }
 
 export const standardPlan = [
+  {name:'preview-mobile',actions:['preview'],version:'twill',tile:2,width:390,height:760,cpu:3,throughput:2200,latency:65},
+  {name:'preview-desktop',actions:['preview'],version:'dense',count:12,tile:4,width:1280,height:800,cpu:1,throughput:20000,latency:20},
   {name:'manual-mobile',actions:['inspect','submit'],version:'twill',width:390,height:740,cpu:3,throughput:2200,latency:65},
   {name:'assisted-review',actions:['inspect','analyze','submit','review'],version:'plain',tile:2,count:16},
   {name:'clean-check',actions:['inspect','analyze'],version:'dense',tile:1,tileDelay:90},
